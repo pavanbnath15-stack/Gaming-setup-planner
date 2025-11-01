@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en" crxemulator="" webcrx="" crosspilot=""><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Setup Planner</title>
+    <link rel="stylesheet" href="./Gaming Setup Planner_files/styles.css">
+    <script src="./Gaming Setup Planner_files/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Gaming Setup Planner</h1>
+            <p class="subtitle">Build your dream gaming setup and track expenses</p>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <section class="component-selection">
+                    <h2>Select Components</h2>
+                    
+                    <div class="category-section">
+                        <label for="category">Category:</label>
+                        <select id="category">
+                            <option value="">Select a category</option>
+                            <option value="processor">Processor (CPU)</option>
+                            <option value="motherboard">Motherboard</option>
+                            <option value="gpu">Graphics Card (GPU)</option>
+                            <option value="ram">RAM (Memory)</option>
+                            <option value="storage">Storage (SSD/HDD)</option>
+                            <option value="psu">Power Supply (PSU)</option>
+                            <option value="case">Computer Case</option>
+                            <option value="cooling">Cooling System</option>
+                            <option value="monitor">Monitor</option>
+                            <option value="keyboard">Keyboard</option>
+                            <option value="mouse">Mouse</option>
+                            <option value="headset">Headset</option>
+                            <option value="speakers">Speakers</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div id="suggestionsContainer" class="suggestions-container" style="display: block;">
+            <h3>Suggested Components</h3>
+            <div class="suggestions-grid">
+                
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <h4>ASUS ROG Strix X670E-E</h4>
+                            <span class="suggestion-price">$499.99</span>
+                        </div>
+                        <p class="suggestion-description">AM5 socket, PCIe 5.0, DDR5 support, Wi-Fi 6E, USB 3.2 Gen 2x2</p>
+                        <button class="btn-suggestion" onclick="planner.selectSuggestion(&#39;motherboard&#39;, 0)">
+                            Use This Component
+                        </button>
+                    </div>
+                
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <h4>MSI MPG Z790 Carbon</h4>
+                            <span class="suggestion-price">$469.99</span>
+                        </div>
+                        <p class="suggestion-description">LGA 1700 socket, DDR5 support, PCIe 5.0, Wi-Fi 6E, USB-C</p>
+                        <button class="btn-suggestion" onclick="planner.selectSuggestion(&#39;motherboard&#39;, 1)">
+                            Use This Component
+                        </button>
+                    </div>
+                
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <h4>Gigabyte B650 AORUS Elite</h4>
+                            <span class="suggestion-price">$199.99</span>
+                        </div>
+                        <p class="suggestion-description">AM5 socket, DDR5 support, PCIe 4.0, USB 3.2, M.2 slots</p>
+                        <button class="btn-suggestion" onclick="planner.selectSuggestion(&#39;motherboard&#39;, 2)">
+                            Use This Component
+                        </button>
+                    </div>
+                
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <h4>ASUS TUF Gaming Z790-Plus</h4>
+                            <span class="suggestion-price">$249.99</span>
+                        </div>
+                        <p class="suggestion-description">LGA 1700 socket, DDR5 support, PCIe 5.0, Military-grade components</p>
+                        <button class="btn-suggestion" onclick="planner.selectSuggestion(&#39;motherboard&#39;, 3)">
+                            Use This Component
+                        </button>
+                    </div>
+                
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <h4>MSI MAG B650 Tomahawk</h4>
+                            <span class="suggestion-price">$199.99</span>
+                        </div>
+                        <p class="suggestion-description">AM5 socket, DDR5 support, PCIe 4.0, Wi-Fi 6E, Premium audio</p>
+                        <button class="btn-suggestion" onclick="planner.selectSuggestion(&#39;motherboard&#39;, 4)">
+                            Use This Component
+                        </button>
+                    </div>
+                
+            </div>
+        </div>
+
+                    <div class="component-form">
+                        <div class="form-group">
+                            <label for="componentName">Component Name:</label>
+                            <input type="text" id="componentName" placeholder="e.g., Intel Core i9-13900K">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="componentPrice">Price ($):</label>
+                            <input type="number" id="componentPrice" placeholder="0.00" step="0.01" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="componentQuantity">Quantity:</label>
+                            <input type="number" id="componentQuantity" value="1" min="1">
+                        </div>
+
+                        <button id="addComponent" class="btn-primary">Add Component</button>
+                    </div>
+                </section>
+
+                <section class="analytics-section">
+                    <h2>Analytics &amp; Insights</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Cost</div>
+                            <div class="stat-value" id="totalCost">$199.99</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Components</div>
+                            <div class="stat-value" id="componentCount">1</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Avg. Price</div>
+                            <div class="stat-value" id="avgPrice">$199.99</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Highest Cost</div>
+                            <div class="stat-value" id="highestCost">$199.99</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-panel">
+                <section class="expenses-section">
+                    <h2>Expense Breakdown</h2>
+                    <div class="table-container">
+                        <table id="expenseTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Component</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenseTableBody">
+            <tr>
+                <td><span class="category-badge category-motherboard">Motherboard</span></td>
+                <td>Gigabyte B650 AORUS Elite</td>
+                <td>1</td>
+                <td>$199.99</td>
+                <td><strong>$199.99</strong></td>
+                <td><button class="delete-btn" onclick="planner.deleteComponent(1761967622764)">Delete</button></td>
+            </tr>
+        
+            <tr style="background: var(--light-bg); font-weight: 600;">
+                <td colspan="4" style="text-align: right; padding-right: 20px;">TOTAL:</td>
+                <td>$199.99</td>
+                <td></td>
+            </tr>
+        </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="charts-section">
+                    <h2>Visual Analytics</h2>
+                    <div class="charts-container">
+                        <div class="chart-wrapper">
+                            <h3>Cost by Category</h3>
+                            <canvas id="categoryChart" style="box-sizing: border-box; display: block; height: 250px; width: 583.5px;" width="583" height="250"></canvas>
+                        </div>
+                        <div class="chart-wrapper">
+                            <h3>Expense Distribution</h3>
+                            <canvas id="distributionChart" style="box-sizing: border-box; display: block; height: 250px; width: 583.5px;" width="583" height="250"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            <button id="clearAll" class="btn-secondary">Clear All Components</button>
+            <button id="exportData" class="btn-secondary">Export Data</button>
+        </footer>
+    </div>
+
+    <script src="./Gaming Setup Planner_files/script.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+
+<script>(() => {
+        window.addoncropExtensions = window.addoncropExtensions || [];
+        window.addoncropExtensions.push({
+            mode: 'emulator',
+            emulator: 'CRXEmulator',
+            extension: {
+                id: 44,
+                name: 'YouTube Downloader by Addoncrop',
+                version: '17.6.5',
+                date: 'July 27, 2025',
+            },
+            flixmateConnected: false,
+        });
+    })();</script></body></html>
